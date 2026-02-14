@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Valentine's Day 🌹</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;600&family=JetBrains+Mono&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-dark: #800f2f;
+            --rose-mid: #ff4d6d;
+            --rose-light: #ffb3c1;
+            --bg: #fff5f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #fff5f6 0%, #ffe5ec 100%);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100dvh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: none;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 50px rgba(128, 15, 47, 0.15);
+            border-radius: 32px;
+            z-index: 10;
+            width: 92%;
+            max-width: 400px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .aesthetic-title {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(to right, #800f2f, #ff4d6d, #c9184a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            background-size: 200% auto;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .terminal-box {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--rose-dark);
+            font-size: 0.7rem;
+            background: rgba(255, 77, 109, 0.05);
+            padding: 0.75rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 77, 109, 0.1);
+            width: 100%;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .heart-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1;
+        }
+
+        .floating-rose {
+            position: absolute;
+            font-size: 22px;
+            opacity: 0.3;
+            animation: floatUp 7s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Symmetric Buttons */
+        .btn-choice {
+            width: 120px !important;
+            height: 50px !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff4d6d 0%, #800f2f 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(128, 15, 47, 0.25);
+        }
+
+        .btn-no {
+            background: white;
+            border: 2px solid #ffb3c1;
+            color: #ff4d6d;
+        }
+
+        .hidden-section { display: none; opacity: 0; transform: scale(0.95); }
+        .visible-section { display: flex; opacity: 1; transform: scale(1); }
+
+        .cursive { font-family: 'Dancing Script', cursive; }
+        .cursive-subtitle { font-size: 1.9rem; color: #ff4d6d; margin-top: 0.25rem; margin-bottom: 0.5rem; }
+        .cursive-quote { font-size: 1.55rem; color: #4a5568; line-height: 1.35; font-weight: 600; }
+
+        /* Heart-Touching Photo Frame */
+        .photo-frame {
+            width: 260px;
+            background: white;
+            padding: 12px 12px 35px 12px;
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(128, 15, 47, 0.2);
+            margin-bottom: 1.25rem;
+            transform: rotate(-2deg);
+            animation: sway 6s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid #f8f8f8;
+        }
+
+        .photo-frame::after {
+            content: "For You ❤️";
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: #ff4d6d;
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(-3deg) translateY(0); }
+            100% { transform: rotate(3deg) translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heart-bg"></div>
+
+    <!-- Step 1: Terminal Intro -->
+    <div id="step-1" class="glass visible-section">
+        <div class="terminal-box">
+            > initialize_proposal(soulmate)<br>
+            > status: ready_to_deploy<br>
+            > loading_feelings: 100%
+        </div>
+        <h1 class="text-3xl font-bold aesthetic-title mb-2">Happy Valentine's Day 🌹</h1>
+        <p class="text-gray-500 mb-8 italic text-sm text-center">A digital surprise for you...</p>
+        <button onclick="nextStep(2)" class="btn-yes w-full h-14 rounded-full font-bold text-lg shadow-lg">
+            Open Surprise
+        </button>
+    </div>
+
+    <!-- Step 2: The Proposal Page -->
+    <div id="step-2" class="glass hidden-section">
+        <div class="photo-frame">
+            <!-- This points to the file you uploaded. Ensure you upload it as 1000062819.jpg -->
+            <img src="1000062819.jpg" alt="Rose Bouquet" 
+                 onerror="this.src='https://images.unsplash.com/photo-1548625361-624307151217?auto=format&fit=crop&q=80&w=600'">
+        </div>
+
+        <h2 class="text-3xl font-bold text-gray-800 mb-1 cursive">You're beautiful...</h2>
+        <p class="text-xl text-rose-600 mb-8 font-medium">Do you like me?</p>
+        
+        <div class="flex flex-row gap-4 justify-center w-full relative h-16 items-center">
+            <button id="yes-button" onclick="celebrate()" class="btn-choice btn-yes">
+                YES
+            </button>
+            <button id="no-button" class="btn-choice btn-no">
+                NO
+            </button>
+        </div>
+    </div>
+
+    <!-- Step 3: Success Screen (With Mona Lisa Quote) -->
+    <div id="step-3" class="glass hidden-section">
+        <h1 class="text-3xl font-bold aesthetic-title mb-1">Happy Valentine's Day 🌹</h1>
+        <h2 class="cursive cursive-subtitle">I know u like me 😉</h2>
+        <div class="mb-4 text-5xl animate-bounce">❤️</div>
+        <p class="cursive cursive-quote px-4 mb-8 text-center">
+            Monalisa would be the greatest work of art in the world, if your beautiful smile didn't exist ❤️🌹
+        </p>
+        <div class="terminal-box text-xs">
+            <span class="text-blue-600">const</span> valentine = {<br>
+            &nbsp;&nbsp;perfection: <span class="text-green-600">true</span>,<br>
+            &nbsp;&nbsp;status: <span class="text-rose-600">"Always Together"</span><br>
+            };<br>
+            <span class="text-blue-600">return</span> valentine;
+        </div>
+    </div>
+
+    <script>
+        // Floating Background Hearts/Roses
+        function createRose() {
+            const decor = document.createElement('div');
+            decor.classList.add('floating-rose');
+            decor.innerHTML = Math.random() > 0.5 ? '🌹' : '❤️';
+            decor.style.left = Math.random() * 100 + 'vw';
+            decor.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            document.getElementById('heart-bg').appendChild(decor);
+            setTimeout(() => decor.remove(), 7000);
+        }
+        setInterval(createRose, 500);
+
+        // Navigation
+        function nextStep(step) {
+            const current = document.querySelector('.visible-section');
+            current.classList.replace('visible-section', 'hidden-section');
+            
+            setTimeout(() => {
+                current.style.display = 'none';
+                const next = document.getElementById(`step-${step}`);
+                next.style.display = 'flex';
+                setTimeout(() => next.classList.add('visible-section'), 50);
+            }, 600);
+        }
+
+        // NO Button Logic (Strict Viewport Constrained)
+        const noBtn = document.getElementById('no-button');
+        const moveButton = (e) => {
+            if (e) e.preventDefault();
+            const margin = 45;
+            const btnWidth = 120;
+            const btnHeight = 50;
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+
+            const newX = Math.max(margin, Math.random() * (vw - btnWidth - margin * 2));
+            const newY = Math.max(margin, Math.random() * (vh - btnHeight - margin * 2));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+            noBtn.style.margin = '0';
+            noBtn.style.width = '120px';
+            noBtn.style.height = '50px';
+        };
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton, { passive: false });
+
+        // YES Celebration
+        function celebrate() {
+            noBtn.style.display = 'none';
+            const end = Date.now() + 6000;
+            const colors = ['#ff4d6d', '#800f2f', '#ffb3c1'];
+
+            (function frame() {
+              confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
+              confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
+              if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+            nextStep(3);
+        }
+    </script>
+</body>
+</html>
+
